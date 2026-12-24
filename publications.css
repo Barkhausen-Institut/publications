@@ -1,0 +1,99 @@
+/**
+ * publications.css — the widget's own styling, loaded by publications.js.
+ *
+ * The values are the ones the website's theme gives the typo3 plugin's markup —
+ * its grey, its blue, its spacing — so an embedded widget still looks like part
+ * of the page, but nothing here needs the site's stylesheets: lengths are px
+ * rather than the theme's rem, which only come out right under its
+ * `html { font-size: 62.5% }`, and the icons are the svg the script draws rather
+ * than glyphs of the theme's icon font. Fonts are the one thing left to the
+ * page, by inheriting whatever it sets.
+ *
+ * On the website this sheet is appended after the theme's, and it is written
+ * with the theme's own selectors wherever both style an element, so this is the
+ * version that applies. Everything is scoped to the container's class.
+ */
+.publication-widget {
+  font-size: clamp(17.5px, 1.146vw, 20px);
+}
+.publication-widget *,
+.publication-widget *::before,
+.publication-widget *::after { box-sizing: border-box; }
+.publication-widget a { color: #2a669b; }
+.publication-widget .publication-status { margin: 0; }
+
+.publication-widget article.publication {
+  display: block;
+  position: relative;
+  margin: 0 0 20px;
+  padding: 10px;
+  background-color: #EDEDED;
+}
+.publication-widget article.publication.publication-hidden { display: none; }
+.publication-widget article.publication h3 {
+  margin: 0 100px 10px 0;
+  color: #2a669b;
+  font-family: inherit;
+  font-size: clamp(20px, 1.146vw, 23px);
+  font-weight: normal;
+  line-height: 130%;
+}
+.publication-widget article.publication i { font-style: italic; }
+.publication-widget article.publication p { display: inline; margin: 0; }
+.publication-widget article.publication pre {
+  margin: 5px 0 0;
+  padding: 10px;
+  background-color: #fff;
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.publication-widget article.publication:not(.open) pre { display: none; }
+
+.publication-widget article.publication div.tools {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+}
+.publication-widget article.publication div.tools > * {
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  color: #2a669b;
+  line-height: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.publication-widget article.publication div.tools a::before,
+.publication-widget article.publication div.tools button::before { content: none; }
+.publication-widget article.publication div.tools svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  fill: currentColor;
+}
+/* the label reads out the icon, and names the button for a screen reader */
+.publication-widget article.publication div.tools > * span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.publication-widget .publication-filters {
+  display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; margin: 0 0 30px;
+}
+.publication-widget .publication-filters label {
+  display: flex; flex-direction: column; gap: 5px; font-weight: bold;
+}
+.publication-widget .publication-filters input,
+.publication-widget .publication-filters select {
+  font: inherit; font-weight: normal; color: inherit;
+  padding: 8px 10px; border: 1px solid #ccc; background-color: #fff;
+}
+.publication-widget .publication-count { margin-left: auto; }
